@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-canvas-bg: #f8fafc;
+  --color-canvas-surface: #ffffff;
+  --color-canvas-border: #e2e8f0;
+  --color-canvas-muted: #64748b;
+  --color-canvas-accent: #0ea5e9;
+  --color-canvas-accent-hover: #0284c7;
+  --color-canvas-accent-light: #e0f2fe;
+  --color-canvas-text: #0f172a;
+  --color-canvas-text-secondary: #334155;
+  --color-canvas-subtle: #f1f5f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: var(--color-canvas-bg);
+  color: var(--color-canvas-text);
+  overflow: hidden;
+}
+
+html[data-theme='dark'] .text-slate-900 {
+  color: var(--color-canvas-text);
+}
+
+html[data-theme='dark'] .text-slate-800,
+html[data-theme='dark'] .text-slate-700 {
+  color: var(--color-canvas-text-secondary);
+}
+
+html[data-theme='dark'] .text-slate-600,
+html[data-theme='dark'] .text-slate-500 {
+  color: var(--color-canvas-muted);
+}
+
+html[data-theme='dark'] .bg-white,
+html[data-theme='dark'] .bg-white\/60 {
+  background-color: color-mix(in srgb, var(--color-canvas-surface) 90%, transparent);
+}
+
+html[data-theme='dark'] .bg-slate-50,
+html[data-theme='dark'] .bg-slate-50\/60,
+html[data-theme='dark'] .hover\:bg-slate-50:hover {
+  background-color: var(--color-canvas-subtle);
+}
+
+html[data-theme='dark'] .from-canvas-accent-light {
+  --tw-gradient-from: color-mix(in srgb, var(--color-canvas-accent-light) 80%, var(--color-canvas-surface));
+}
+
+html[data-theme='dark'] .to-white {
+  --tw-gradient-to: var(--color-canvas-surface);
+}
+
+html[data-density='compact'] .clip-list-item {
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}

@@ -1,0 +1,74 @@
+{
+  "name": "clipcanvas",
+  "private": true,
+  "version": "0.1.0",
+  "description": "ClipCanvas - 直感操作のコピペワークスペース",
+  "main": "dist-electron/main.js",
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -k \"npm run dev:vite\" \"npm run dev:electron\"",
+    "dev:vite": "vite",
+    "dev:electron": "npm run build:electron && wait-on http://localhost:5173 && cross-env NODE_ENV=development electron .",
+    "build": "npm run build:vite && npm run build:electron",
+    "build:vite": "tsc -b && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json && node scripts/postbuild-electron.mjs",
+    "db:init": "npm run build:electron && node dist-electron/init-db.js",
+    "icons:generate": "node scripts/generate-icons.mjs",
+    "shortcut:create": "node scripts/create-desktop-shortcut.mjs",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "dist": "npm run icons:generate && npm run build && electron-builder"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.17.4",
+    "lucide-react": "^1.20.0",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-syntax-highlighter": "^16.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.1",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "@vitejs/plugin-react": "^6.0.1",
+    "concurrently": "^10.0.3",
+    "cross-env": "^10.1.0",
+    "electron": "^42.4.0",
+    "electron-builder": "^26.15.3",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "png-to-ico": "^3.0.1",
+    "sharp": "^0.35.1",
+    "tailwindcss": "^4.3.1",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12",
+    "wait-on": "^9.0.10"
+  },
+  "build": {
+    "appId": "com.clipcanvas.app",
+    "productName": "ClipCanvas",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.ico",
+      "build/icon.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "createDesktopShortcut": true,
+      "shortcutName": "ClipCanvas"
+    }
+  }
+}
