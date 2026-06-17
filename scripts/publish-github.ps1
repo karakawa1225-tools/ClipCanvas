@@ -1,33 +1,38 @@
-# ClipCanvas を GitHub に公開するスクリプト
-# 事前に一度だけ: gh auth login
+# Publish ClipCanvas to GitHub (requires: gh auth login)
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
-$gh = Get-Command gh -ErrorAction SilentlyContinue
-if (-not $gh) {
-  Write-Error 'GitHub CLI (gh) が見つかりません。winget install GitHub.cli でインストールしてください。'
+$ghExe = 'C:\Program Files\GitHub CLI\gh.exe'
+if (-not (Test-Path $ghExe)) {
+  $ghCmd = Get-Command gh -ErrorAction SilentlyContinue
+  if ($ghCmd) { $ghExe = $ghCmd.Source } else {
+    throw 'GitHub CLI not found. Install with: winget install GitHub.cli'
+  }
 }
 
-gh auth status 2>$null
+& $ghExe auth status 2>$null
 if ($LASTEXITCODE -ne 0) {
-  Write-Host 'GitHub にログインしてください:'
-  gh auth login -h github.com -p https -w
+  Write-Host 'GitHub CLI login required:'
+  & $ghExe auth login -h github.com -p https -w
 }
 
+$owner = 'karakawa1225-tools'
 $repoName = 'ClipCanvas'
-$exists = gh repo view "karakawa1225-tools/$repoName" 2>$null
+$fullName = "$owner/$repoName"
+
+& $ghExe repo view $fullName 2>$null
 if ($LASTEXITCODE -eq 0) {
-  Write-Host "リポジトリは既に存在します: https://github.com/karakawa1225-tools/$repoName"
+  Write-Host "Repository exists: https://github.com/$fullName"
   git remote get-url origin 2>$null
   if ($LASTEXITCODE -ne 0) {
-    git remote add origin "https://github.com/karakawa1225-tools/$repoName.git"
+    git remote add origin "https://github.com/$fullName.git"
   }
 } else {
-  gh repo create $repoName --public --source=. --remote=origin --description "直感操作のコピペワークスペース - Electron clipboard manager"
+  & $ghExe repo create $repoName --public --source=. --remote=origin --description 'ClipCanvas - clipboard manager'
 }
 
 git push -u origin main
-Write-Host ""
-Write-Host "完了: https://github.com/karakawa1225-tools/$repoName"
+Write-Host ''
+Write-Host "Done: https://github.com/$fullName"
